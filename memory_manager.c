@@ -253,7 +253,7 @@ void safe_pointer_handling() {
     // Hint: Use an if statement to check: if (player_health != NULL)
     
     if(player_health != NULL){
-        printf(player_health);
+        printf("Player health: %d\n", *player_health);
     }else{
         printf("Health data not available\n");
     }
