@@ -26,19 +26,28 @@ void create_inventory() {
     int *quantities = NULL;
     
     // TODO: Allocate memory for item_ids array (5 integers)
+    item_ids = (int*)malloc(inventory_size*sizeof(int));
     
     
     // TODO: Check if malloc succeeded by comparing item_ids to NULL
     // If allocation failed, print "Failed to allocate item_ids" and return
-    
+    if (item_ids == NULL){
+        printf("Failed to allocate items_ids\n");
+        free(item_ids);
+        return;
+    }
     
     
     // TODO: Allocate memory for quantities array (5 integers)
-    
+    quantities = (int*)malloc(inventory_size*sizeof(int));
     
     // TODO: Check if malloc succeeded for quantities
     // If allocation failed, print "Failed to allocate quantities" and return
-    
+    if(quantities == NULL){
+        printf("Failed to allocate quantities\n");
+        free(quantities);
+        return;
+    }
     
     
     // Fill the inventory with starting items
@@ -50,10 +59,10 @@ void create_inventory() {
     }
     
     // TODO: Free the allocated memory for item_ids
-    
+    free(item_ids);
     
     // TODO: Free the allocated memory for quantities
-    
+    free(quantities);
     
     printf("Memory freed successfully.\n");
 }
@@ -73,19 +82,27 @@ void expand_inventory() {
     int *quantities = NULL;
     
     // TODO: Allocate memory for item_ids array (3 integers)
-    
+    item_ids =(int*)malloc(initial_size*sizeof(int));
     
     // TODO: Check if malloc succeeded
     // If allocation failed, print "Failed to allocate item_ids" and return
-    
+    if (item_ids == NULL){
+        printf("Failed to allocate items_ids\n");
+        free(item_ids);
+        return;
+    }
     
     
     // TODO: Allocate memory for quantities array (3 integers)
-    
+    quantities =(int*)malloc(initial_size*sizeof(int));
     
     // TODO: Check if malloc succeeded for quantities
     // If allocation failed, print "Failed to allocate quantities" and return
-    
+    if (quantities == NULL){
+        printf("Failed to allocate quantities\n");
+        free(quantities);
+        return;
+    }
     
     
     // Fill initial inventory
@@ -100,16 +117,25 @@ void expand_inventory() {
     
     // TODO: Use realloc to expand item_ids from 3 to 6 integers
     // Store the result back in item_ids    
-    
+    int new_size = 6;
+    item_ids = (int*)realloc(item_ids, new_size * sizeof(int));
     // TODO: Check if realloc succeeded
-    
+    if (item_ids == NULL) {
+        printf("Reallocation failed on item_ids!\n");
+        free(item_ids);
+        return;
+    }
     
     
     // TODO: Use realloc to expand quantities from 3 to 6 integers
-    
+    quantities = (int*)realloc(quantities, new_size * sizeof(int));
     
     // TODO: Check if realloc succeeded
-    
+    if (quantities == NULL) {
+        printf("Reallocation failed on quantites!\n");
+        free(quantities);
+        return;
+    }
     
     
     // Add new items to expanded inventory
@@ -125,10 +151,10 @@ void expand_inventory() {
     }
     
     // TODO: Free the allocated memory for item_ids
-    
+    free(item_ids);
     
     // TODO: Free the allocated memory for quantities
-    
+    free(quantities);
     
     printf("Memory freed successfully.\n");
 }
