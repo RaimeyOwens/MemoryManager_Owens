@@ -120,9 +120,8 @@ void expand_inventory() {
     int new_size = 6;
     item_ids = (int*)realloc(item_ids, new_size * sizeof(int));
     // TODO: Check if realloc succeeded
-    if (item_ids == NULL) {
-        printf("Reallocation failed on item_ids!\n");
-        free(item_ids);
+    if (item_ids != NULL) {
+        printf("Reallocation succeeded for item_ids\n");
         return;
     }
     
@@ -131,9 +130,8 @@ void expand_inventory() {
     quantities = (int*)realloc(quantities, new_size * sizeof(int));
     
     // TODO: Check if realloc succeeded
-    if (quantities == NULL) {
-        printf("Reallocation failed on quantites!\n");
-        free(quantities);
+    if (quantities != NULL) {
+        printf("Reallocation succeeded for quantites!\n");
         return;
     }
     
@@ -213,7 +211,7 @@ void memory_leak_fixed() {
         temp_item[0] = 300 + i;
         
         // TODO: Free the memory to prevent the leak
-        
+        free(temp_item);
         
     }
     
@@ -248,14 +246,17 @@ void safe_pointer_handling() {
     
     // TODO: Set player_health to NULL after freeing to avoid dangling pointer
     // This prevents accidentally using the freed memory
-    
+    player_health = NULL;
     
     // TODO: Before using player_health, check if it's NULL
     // If it's not NULL, print the value. If it is NULL, print "Health data not available"
     // Hint: Use an if statement to check: if (player_health != NULL)
     
-    
-    
+    if(player_health != NULL){
+        printf(player_health);
+    }else{
+        printf("Health data not available\n");
+    }
     
     
     
